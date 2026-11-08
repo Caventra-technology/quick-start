@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Google Sheets backend tests</title></head>
+<body>
+  <h1>Google Sheets backend tests</h1>
+  <pre id="results">Running...</pre>
+  <script>
+    const state = { rows: [], locked: false, busy: false, storageError: false, flushError: false };
+    const fakeSheet = {
+      getLastRow: () => state.rows.length,
+      appendRow: row => state.rows.push(row.slice()),
+      setFrozenRows: () => {},
+      getRange: (row, column, rowCount, columnCount) => ({
+        getValues: () => state.rows.slice(row - 1, row - 1 + rowCount)
+          .map(values => values.slice(column - 1, column - 1 + columnCount)),
+        createTextFinder: value => ({
+          matchEntireCell() { return this; },
+          useRegularExpression() { return this; },
+          findNext() {
+            const index = state.rows.findIndex(values => values[5] === value);
+            return index > 0 ? { getRow: () => index + 1 } : null;
+          },
+        }),
+      }),
+    };
+    const PropertiesService = {
+      getScriptProperties: () => ({ getProperty: () => 'test-sheet' }),
+    };
+    const SpreadsheetApp = {
+      openById: () => {
+        if (state.storageError) throw new Error('Simulated storage failure');
+        return { getSheetByName: () => fakeSheet, insertSheet: () => fakeSheet };
+      },
+      flush: () => {
+        if (state.flushError) throw new Error('Simulated flush failure');
+      },
+    };
+    const LockService = {
+      getScriptLock: () => ({
+        waitLock: () => { state.locked = true; },
+        tryLock: () => { state.locked = !state.busy; return state.locked; },
+        releaseLock: () => { state.locked = false; },
+      }),
+    };
+    const ContentService = {
+      MimeType: { JSON: 'application/json' },
+      createTextOutput: text => ({ text, setMimeType() { return this; } }),
+    };
+  </script>
+  <script src="../google-sheets/Code.gs"></script>
+  <script>
+    const results = [];
+    function check(name, condition) {
+      if (!condition) throw new Error(name);
+      results.push('PASS: ' + name);
+    }
+    function send(value) {
+      return JSON.parse(doPost({ postData: { contents: JSON.stringify(value) } }).text);
+    }
+    const valid = {
+      name: 'Demo User', email: 'demo@example.com', service: '',
+      message: 'Build a website.',
+      requestId: '12345678-1234-4123-8123-123456789abc',
+    };
+    try {
+      setupInquirySheet();
+      check('Setup creates headers and releases lock', state.rows.length === 1 && !state.locked);
+      const first = send(valid);
+      check('Valid inquiry saved with matching confirmation', first.ok && first.requestId === valid.requestId && state.rows.length === 2);
+      check('Server timestamp and default service recorded', state.rows[1][0] instanceof Date && state.rows[1][3] === 'Exploring my options');
+      check('Unchanged retry does not duplicate default-service inquiry', send(valid).ok && state.rows.length === 2);
+      check('Changed payload cannot reuse request ID', send({ ...valid, name: 'Other person' }).code === 'REQUEST_CONFLICT' && state.rows.length === 2);
+      check('Whitespace name rejected', send({ ...valid, name: '   ' }).code === 'INVALID_INPUT');
+      check('Invalid email rejected', send({ ...valid, email: 'bad' }).code === 'INVALID_INPUT');
+      check('Unknown service rejected', send({ ...valid, service: 'Unknown' }).code === 'INVALID_INPUT');
+      check('All new freelance choices accepted', ['Website building', 'Resume building', 'Logo designing']
+        .every(service => validateInquiry({ ...valid, service }) !== null));
+      check('Invalid request ID rejected', send({ ...valid, requestId: 'invalid' }).code === 'INVALID_INPUT');
+      check('Missing fields rejected', send({ name: 'Test' }).code === 'INVALID_INPUT');
+      check('Arrays rejected', send([]).code === 'INVALID_INPUT');
+      check('Oversized field rejected', send({ ...valid, message: 'x'.repeat(5001) }).code === 'INVALID_INPUT');
+      check('Malformed JSON rejected', JSON.parse(doPost({ postData: { contents: '{' } }).text).code === 'INVALID_INPUT');
+      check('Oversized body rejected', JSON.parse(doPost({ postData: { contents: 'x'.repeat(12001) } }).text).code === 'INVALID_INPUT');
+      check('Missing body rejected', JSON.parse(doPost({}).text).code === 'INVALID_INPUT');
+      const formula = { ...valid, name: '+Demo', message: '=IMPORTXML("https://example.com","//a")', requestId: '22345678-1234-4123-8123-123456789abc' };
+      check('Formula-like content saved as text', send(formula).ok && state.rows[2][1] === "'+Demo" && state.rows[2][4].startsWith("'="));
+      check('Escaped-formula retry deduplicates', send(formula).ok && state.rows.length === 3);
+      check('All formula prefixes escaped', ['=', '+', '-', '@', '\t', '\r'].every(prefix => sheetText(prefix + 'x') === "'" + prefix + 'x'));
+      state.busy = true;
+      check('Busy storage explicitly rejected', send(valid).code === 'BUSY');
+      state.busy = false;
+      state.storageError = true;
+      check('Storage error surfaced and lock released', send(valid).code === 'STORAGE_ERROR' && !state.locked);
+      state.storageError = false;
+      const retry = { ...valid, requestId: '32345678-1234-4123-8123-123456789abc' };
+      state.flushError = true;
+      check('Unconfirmed flush does not return success', send(retry).code === 'STORAGE_ERROR' && !state.locked);
+      state.flushError = false;
+      check('Retry after uncertain write avoids duplicate row', send(retry).ok && state.rows.length === 4);
+      state.rows[0][0] = 'Wrong header';
+      check('Changed headers prevent misaligned writes', send({ ...valid, requestId: '42345678-1234-4123-8123-123456789abc' }).code === 'STORAGE_ERROR' && state.rows.length === 4);
+      document.querySelector('#results').textContent = results.join('\n');
+      document.body.dataset.testStatus = 'passed';
+    } catch (error) {
+      document.querySelector('#results').textContent = results.join('\n') + '\nFAIL: ' + error.message;
+      document.body.dataset.testStatus = 'failed';
+      throw error;
+    }
+  </script>
+</body>
+</html>
