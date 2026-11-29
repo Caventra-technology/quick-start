@@ -1,10 +1,10 @@
-# Startup services website
+# Caventra Technologies website
 
-A clean, responsive static website with eleven services, editable company and
-logo placeholders, service filters, mobile navigation, FAQs, Google Sheets
+A clean, responsive static website with eleven services, Caventra Technologies
+branding, service filters, mobile navigation, FAQs, Google Sheets
 inquiry submission, and an optional local project-brief download.
-No build process or dependencies required. Online submissions need the
-Google Apps Script deployment described below; they are not connected yet.
+No build process or dependencies required. Online submissions are temporarily
+disabled; visitors can contact us through WhatsApp or LinkedIn.
 
 The visual design uses a dark emerald hero, lime calls to action, category-colored
 service cards, a navy process section, a lavender principles panel, warm FAQ
@@ -47,12 +47,13 @@ Open [index.html](./index.html) directly in your browser.
 
 ## Customize before publishing
 
-- Replace `Company Name` in [index.html](./index.html) and [script.js](./script.js).
-- Replace the two `LOGO` placeholders and [favicon.svg](./favicon.svg).
+- The brand mark in [caventra-logo.png](./caventra-logo.png) is cropped from the
+  supplied gold logo featuring the selected tagline. It is also used as the
+  favicon; replace it if the final logo changes.
 - Add your real company email and booking link to the contact section.
 - Review the services against your actual capabilities.
-- Configure the Google Sheets endpoint before accepting inquiries. Local
-  downloads are separate and never submit data.
+- Verify the Google Sheets endpoint and its permissions before accepting
+  inquiries. Local downloads are separate and never submit data.
 
 ## Connect a new Google Sheet
 
@@ -79,8 +80,10 @@ Open [index.html](./index.html) directly in your browser.
          content="https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec">
    ```
 
-7. Publish the static site over HTTPS. Submit a test inquiry from that site and
-   confirm both the success message and a matching row in `Inquiries`.
+7. Once anonymous endpoint access is working, set the
+   `google-sheets-enabled` meta tag in [index.html](./index.html) to `true`
+   and publish the static site over HTTPS. Submit a test inquiry from that site
+   and confirm both the success message and a matching row in `Inquiries`.
    Retry the unchanged form and confirm there is still only one row.
    A real deployment is required to verify permissions, redirects, and browser
    cross-origin response handling; local mocked tests do not verify Google.
@@ -126,7 +129,7 @@ deduplication. It does not call Google or modify a real sheet.
 ## Hosting
 
 Upload [index.html](./index.html), [styles.css](./styles.css),
-[script.js](./script.js), and [favicon.svg](./favicon.svg) to any static host.
+[script.js](./script.js), and [caventra-logo.png](./caventra-logo.png) to any static host.
 
 Fonts load from Google Fonts with system fallbacks when offline. No analytics,
 cookies, or third-party scripts are included. Core content and FAQs work without

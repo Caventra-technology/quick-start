@@ -36,13 +36,14 @@ em { font-family:Georgia,'Times New Roman',serif; font-weight:400; color:var(--a
 .site-header { position:sticky; top:0; z-index:20; background:rgba(248,250,246,.96); backdrop-filter:blur(16px); border-bottom:1px solid var(--line); }
 .header-inner { display:flex; justify-content:space-between; align-items:center; min-height:92px; gap:24px; }
 .brand { display:inline-flex; align-items:center; gap:12px; font-family:'Manrope',Arial,sans-serif; font-weight:800; font-size:18px; line-height:1.4; }
-.logo-placeholder { width:46px; height:46px; flex-shrink:0; display:grid; place-items:center; border:1px dashed #a6bd76; border-radius:12px; background:var(--green); color:var(--lime); font:700 9px Arial,sans-serif; letter-spacing:1px; }
+.brand-mark { width:48px; height:48px; flex-shrink:0; object-fit:cover; border-radius:12px; background:#00281f; }
 .brand small { display:block; font:500 8px 'DM Sans',Arial,sans-serif; letter-spacing:1.6px; margin-top:4px; color:var(--muted); }
 nav { display:flex; align-items:center; gap:32px; font-size:13px; font-weight:700; }
 nav > a:not(.button):hover { color:var(--accent); }
 .menu-toggle { display:none; border:1px solid var(--line); background:transparent; padding:10px 12px; border-radius:6px; min-height:44px; color:var(--ink); }
 .hero { padding:94px 0 50px; background:radial-gradient(ellipse at 95% 15%,#375e3c 0,transparent 48%),radial-gradient(ellipse at 0 100%,#235548 0,transparent 48%),#102e27; color:white; position:relative; }
 .hero-grid { display:grid; grid-template-columns:1.12fr 1fr; align-items:center; gap:52px; }
+.hero h1 { font-size:clamp(48px,5vw,70px); letter-spacing:-3px; }
 .hero .eyebrow { color:var(--lime); font-size:10px; }
 .hero h1 em { color:var(--lime); }
 .hero-description { font-size:17px; line-height:1.8; color:#c5d8cc; max-width:480px; margin:28px 0 32px; }
@@ -206,6 +207,7 @@ nav > a:not(.button):hover { color:var(--accent); }
 }
 @media (max-width:480px) {
   .container { width:calc(100% - 36px); }.section { padding-block:52px; } h1 { font-size:51px; letter-spacing:-2.5px; } h2 { font-size:35px; letter-spacing:-1.4px; }.eyebrow { font-size:9px; letter-spacing:1.6px; margin-bottom:19px; }
+  .brand { gap:8px; font-size:13px; }.brand-mark { width:40px; height:40px; }.brand small { font-size:6px; letter-spacing:.8px; }.hero h1 { font-size:clamp(39px,10vw,50px); letter-spacing:-2px; }
   .hero-description { font-size:14px; }.hero-actions { gap:20px; }.hero-notes { gap:12px; font-size:10px; margin-top:25px; }
   .hero-art { height:360px; border-radius:14px; }.art-label { left:19px; top:22px; font-size:8px; }.orbit.one { width:225px; height:225px; }.orbit.two { width:290px; height:290px; }.art-core { width:118px; height:118px; border-radius:24px; font-size:13px; }.art-core > span { font-size:35px; }
   .capability { font-size:10px; padding:9px; }.capability-icon { width:30px; height:30px; }.capability small { font-size:8px; }.capability.cloud { top:60px; left:16px; }.capability.code { right:12px; top:140px; }.capability.ai { bottom:58px; left:15px; }.floating-star { top:48px; right:28px; font-size:31px; }.art-footer { left:20px; right:20px; bottom:18px; font-size:8px; }

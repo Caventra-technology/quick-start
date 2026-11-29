@@ -54,6 +54,7 @@ const form = document.querySelector('#brief-form');
 const status = document.querySelector('#brief-status');
 const submitButton = document.querySelector('#brief-submit');
 const downloadButton = document.querySelector('#brief-download');
+const privacyNotice = document.querySelector('#brief-privacy');
 let pendingBrief = null;
 
 function readBrief() {
@@ -70,14 +71,18 @@ function readBrief() {
 }
 
 function sheetsEndpoint() {
+  if (document.querySelector('meta[name="google-sheets-enabled"]').content !== 'true') return '';
   return document.querySelector('meta[name="google-sheets-endpoint"]').content.trim();
 }
 
-submitButton.disabled = false;
+const onlineSubmissionsEnabled = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(sheetsEndpoint());
+submitButton.disabled = !onlineSubmissionsEnabled;
+submitButton.hidden = !onlineSubmissionsEnabled;
+privacyNotice.hidden = !onlineSubmissionsEnabled;
 downloadButton.disabled = false;
-status.textContent = sheetsEndpoint()
+status.textContent = onlineSubmissionsEnabled
   ? 'Send your brief to our Google Sheet, or download a copy just for yourself.'
-  : 'Online submissions are not configured yet. Download your brief or contact us on WhatsApp.';
+  : 'Online submissions are unavailable. Download your brief or contact us on WhatsApp or LinkedIn.';
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -134,7 +139,7 @@ downloadButton.addEventListener('click', () => {
   const brief = readBrief();
   if (!brief) return;
   const text = [
-    'PROJECT BRIEF', 'Company Name', '',
+    'PROJECT BRIEF', 'Caventra Technologies', '',
     `Name: ${brief.name}`, `Email: ${brief.email || 'Not provided'}`,
     `Service: ${brief.service || 'Exploring my options'}`,
     '', 'Idea or challenge:', brief.message, '',

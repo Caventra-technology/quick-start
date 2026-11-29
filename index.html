@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cloud, development, DevOps, AI and digital growth services. One technology partner for your next big idea.">
+  <meta name="description" content="Caventra Technologies: enterprise technology consulting and engineering across AI, cloud, DevOps and software development. Technology. Delivered with purpose.">
   <meta name="theme-color" content="#173e35">
-  <meta name="google-sheets-endpoint" content="">
-  <title>Company Name | Build smarter. Grow further.</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="google-sheets-endpoint" content="https://script.google.com/macros/s/AKfycbxbZ7cPDbV5fncvd0dtnb5AMy8zQjJwDGuWTBynJ6N7zzX_rR9_wxXoQix-rErLO9MCCA/exec">
+  <meta name="google-sheets-enabled" content="false">
+  <title>Caventra Technologies | Technology. Delivered with purpose.</title>
+  <link rel="icon" href="caventra-logo.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -28,7 +29,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home"><span class="logo-placeholder">LOGO</span><span>Company Name<small>YOUR TECHNOLOGY PARTNER</small></span></a>
+      <a class="brand" href="#home" aria-label="Caventra Technologies, home"><img class="brand-mark" src="caventra-logo.png" alt="" width="315" height="290"><span>Caventra Technologies<small>TECHNOLOGY. DELIVERED WITH PURPOSE.</small></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">+</span></button>
       <nav id="navigation" aria-label="Main navigation">
         <a href="#services">Services</a><a href="#approach">Our approach</a><a href="#why-us">Why us</a><a class="button small-button" href="#contact">Let's talk <span aria-hidden="true">&#8599;</span></a>
@@ -39,9 +40,9 @@
     <section id="home" class="hero section">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow"><span class="dot"></span> BIG IDEAS. PRACTICAL SOLUTIONS.</p>
-          <h1>Build smarter.<br>Grow <em>further.</em></h1>
-          <p class="hero-description">From your first line of code to your next big leap. We bring cloud, development, AI, and digital growth together to move your business forward.</p>
+          <p class="eyebrow"><span class="dot"></span> ENTERPRISE TECHNOLOGY CONSULTING &amp; ENGINEERING</p>
+          <h1>Technology.<br>Delivered with<br><em>purpose.</em></h1>
+          <p class="hero-description">Caventra Technologies brings cloud, AI, DevOps, software engineering, and digital growth together to turn your goals into practical solutions.</p>
           <div class="hero-actions"><a class="button" href="#services">Explore our services <span aria-hidden="true">&#8594;</span></a><a class="text-link" href="#contact">Have an idea? Let's talk &#8599;</a></div>
           <div class="hero-notes"><span>&#10003; Built around your goals</span><span>&#10003; Flexible ways to work</span></div>
           <button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause animations</button>
@@ -181,20 +182,20 @@
         </a>
         <a class="whatsapp-contact" href="https://wa.me/919110607052" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp at +91 9110607052 (opens in a new tab)"><svg class="service-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M27 15a12 12 0 0 1-18 10l-6 2 2-6A12 12 0 1 1 27 15Z"/><path d="M11 9c-3 3 5 12 9 11l2-3-4-2-1 2-4-4 1-1Z"/></svg><span><strong>Chat on WhatsApp</strong><small>+91 9110607052</small></span><span aria-hidden="true">&#8599;</span></a>
         <div class="contact-placeholder"><strong>EMAIL &amp; BOOKING LINK, COMING SOON</strong><p>Prefer another channel? Additional company contact details will go here.</p></div>
-        <p class="contact-note">Send your project brief using the form, or connect on LinkedIn or WhatsApp. External links open their respective services in a new tab.</p>
+        <p class="contact-note">Connect on LinkedIn or WhatsApp, or prepare a project brief below. External links open their respective services in a new tab.</p>
       </div>
       <form id="brief-form" class="brief-form">
         <h3>A little about your project</h3><p class="form-intro">Tell us what you need. Let's plan your next step.</p>
         <div class="form-row"><div class="field"><label for="name">Your name <span>(required)</span></label><input id="name" name="name" autocomplete="name" placeholder="Alex Morgan" required maxlength="120"></div><div class="field"><label for="email">Email <span>(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254"></div></div>
         <div class="field"><label for="service">What can we help with?</label><select id="service" name="service"><option value="">I'm exploring my options</option><option>Cloud cost optimization</option><option>Freelance &amp; talent support</option><option>Software development</option><option>DevOps &amp; Kubernetes</option><option>Multi-cloud solutions</option><option>Generative AI solutions</option><option>AI agents &amp; automation</option><option>Digital marketing</option><option>Security &amp; cloud governance</option><option>Data analytics &amp; insights</option><option>Managed support &amp; reliability</option><option>Website building</option><option>Resume building</option><option>Logo designing</option></select></div>
         <div class="field"><label for="message">Your idea or challenge <span>(required)</span></label><textarea id="message" name="message" rows="4" required maxlength="5000" placeholder="What would you like to build, improve, or solve?"></textarea></div>
-        <p class="form-privacy">When you send this form, your name, optional email, selected service, and project description will be saved in our private Google Sheet to handle your inquiry. Please don't include passwords or sensitive business information.</p>
-        <button id="brief-submit" class="button" type="submit" disabled>Send project brief <span aria-hidden="true">&#8594;</span></button>
+        <p id="brief-privacy" class="form-privacy" hidden>When you send this form, your name, optional email, selected service, and project description will be saved in our private Google Sheet to handle your inquiry. Please don't include passwords or sensitive business information.</p>
+        <button id="brief-submit" class="button" type="submit" disabled hidden>Send project brief <span aria-hidden="true">&#8594;</span></button>
         <button id="brief-download" class="download-button" type="button" disabled>Download a local copy instead</button>
-        <p id="brief-status" class="form-status" role="status" aria-live="polite">Enable JavaScript to submit or download your brief. You can also contact us on WhatsApp.</p>
+        <p id="brief-status" class="form-status" role="status" aria-live="polite">Enable JavaScript to download your brief, or contact us on WhatsApp or LinkedIn.</p>
       </form>
     </div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="#home"><span class="logo-placeholder">LOGO</span><span>Company Name<small>YOUR TECHNOLOGY PARTNER</small></span></a><p>Good technology.<br><em>Greater possibilities.</em></p><div class="footer-links"><a class="social-link" href="https://www.linkedin.com/in/vijayraghul/" target="_blank" rel="noopener noreferrer" aria-label="Vijay Raghul on LinkedIn (opens in a new tab)"><span class="linkedin-mark" aria-hidden="true">in</span> LinkedIn &#8599;</a><a class="social-link" href="https://wa.me/919110607052" target="_blank" rel="noopener noreferrer" aria-label="Contact Vijay Raghul on WhatsApp (opens in a new tab)">WhatsApp &#8599;</a><a class="text-link" href="#profile">Meet Vijay &#8599;</a><a class="text-link" href="#home">Back to top &#8593;</a></div></div><div class="container footer-bottom"><p>&copy; <span id="year">2026</span> Company Name. All rights reserved.</p><span>Cloud. Code. AI. Growth.</span></div></footer>
+  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="#home" aria-label="Caventra Technologies, home"><img class="brand-mark" src="caventra-logo.png" alt="" width="315" height="290"><span>Caventra Technologies<small>TECHNOLOGY. DELIVERED WITH PURPOSE.</small></span></a><p>Technology.<br><em>Delivered with purpose.</em></p><div class="footer-links"><a class="social-link" href="https://www.linkedin.com/in/vijayraghul/" target="_blank" rel="noopener noreferrer" aria-label="Vijay Raghul on LinkedIn (opens in a new tab)"><span class="linkedin-mark" aria-hidden="true">in</span> LinkedIn &#8599;</a><a class="social-link" href="https://wa.me/919110607052" target="_blank" rel="noopener noreferrer" aria-label="Contact Vijay Raghul on WhatsApp (opens in a new tab)">WhatsApp &#8599;</a><a class="text-link" href="#profile">Meet Vijay &#8599;</a><a class="text-link" href="#home">Back to top &#8593;</a></div></div><div class="container footer-bottom"><p>&copy; <span id="year">2026</span> Caventra Technologies. All rights reserved.</p><span>Cloud. Code. AI. Growth.</span></div></footer>
 </body>
 </html>
