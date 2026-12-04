@@ -3,8 +3,8 @@
 A clean, responsive static website with eleven services, Caventra Technologies
 branding, service filters, mobile navigation, FAQs, Google Sheets
 inquiry submission, and an optional local project-brief download.
-No build process or dependencies required. Online submissions are temporarily
-disabled; visitors can contact us through WhatsApp or LinkedIn.
+No build process or dependencies required. Visitors can also contact us
+through WhatsApp or LinkedIn.
 
 The visual design uses a dark emerald hero, lime calls to action, category-colored
 service cards, a navy process section, a lavender principles panel, warm FAQ
